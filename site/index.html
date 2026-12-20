@@ -54,7 +54,8 @@
     .brand { display: flex; align-items: center; justify-self: start; gap: 12px; text-decoration: none; }
     .brand-mark { display: grid; place-items: center; width: 35px; height: 35px; border: 1px solid var(--ink); color: var(--ink); font: 700 .82rem/1 "Consolas", monospace; }
     .brand strong { display: block; font-family: "Constantia", "Iowan Old Style", Georgia, serif; font-size: 1.18rem; font-weight: 600; letter-spacing: -.035em; line-height: 1.2; }
-    .nav { display: flex; justify-content: center; gap: 34px; }
+    .nav { display: flex; justify-content: center; gap: 24px; }
+    @media (max-width: 1100px) { .nav { display: none; } }
     .nav a { position: relative; color: var(--ink); font-family: "Baskerville", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Songti SC", "STSong", "SimSun", serif; font-size: .82rem; font-weight: 550; letter-spacing: 0; text-decoration: none; text-transform: none; }
     .nav a::after { position: absolute; right: 0; bottom: -7px; left: 0; height: 1px; content: ""; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 250ms ease; }
     .nav a:hover::after, .nav a:focus-visible::after, .nav a.is-active::after { transform: scaleX(1); transform-origin: left; }
@@ -137,8 +138,14 @@
         <span><strong>Jialiang Li's CodingAgent</strong></span>
       </a>
       <nav class="nav" aria-label="Project navigation">
-        <a href="#principles" data-en="Design" data-zh="设计">Design</a>
-        <a href="#loop" data-en="Implementation" data-zh="实现">Implementation</a>
+        <a href="#data" data-en="Data" data-zh="数据">Data</a>
+        <a href="#model" data-en="Model" data-zh="模型">Model</a>
+        <a href="#training" data-en="Training" data-zh="训练">Training</a>
+        <a href="#inference" data-en="Inference" data-zh="推理">Inference</a>
+        <a href="#harness" data-en="Harness" data-zh="Harness">Harness</a>
+        <a href="#eval" data-en="Eval" data-zh="评测">Eval</a>
+        <a href="#safety" data-en="Safety" data-zh="安全">Safety</a>
+        <a href="#ops" data-en="Ops" data-zh="运维">Ops</a>
       </nav>
       <div class="controls">
         <button class="control" type="button" data-language><span data-language-current="en">EN</span><span class="language-divider">/</span><span data-language-current="zh">中文</span></button>
@@ -201,35 +208,45 @@
         </div>
       </div>
       <div class="stages">
-        <article class="stage">
+        <article class="stage" id="data">
           <div class="stage-index">01 / DATA</div>
           <h3 data-en="Repository context" data-zh="仓库上下文">Repository context</h3>
           <p data-en="Code, issues, tests, CI logs and change history." data-zh="代码、Issue、测试、CI 日志与变更历史。">Code, issues, tests, CI logs and change history.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="model">
           <div class="stage-index">02 / MODELS</div>
           <h3 data-en="Code intelligence" data-zh="代码智能">Code intelligence</h3>
           <p data-en="Code LLM, repository retrieval and planning." data-zh="代码 LLM、仓库检索与规划。">Code LLM, repository retrieval and planning.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="training">
           <div class="stage-index">03 / TRAINING</div>
           <h3 data-en="Execution feedback" data-zh="执行反馈">Execution feedback</h3>
           <p data-en="SFT, rejection fine-tuning and execution-feedback RL." data-zh="SFT、拒绝采样微调与执行反馈 RL。">SFT, rejection fine-tuning and execution-feedback RL.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="inference">
           <div class="stage-index">04 / INFERENCE</div>
           <h3 data-en="Generate patches" data-zh="生成补丁">Generate patches</h3>
           <p data-en="Completion, planning, patch generation and repair." data-zh="代码补全、规划、补丁生成与修复。">Completion, planning, patch generation and repair.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="harness">
           <div class="stage-index">05 / HARNESS</div>
           <h3 data-en="Controlled delivery" data-zh="受控交付">Controlled delivery</h3>
           <p data-en="Sandbox, shell, tests, Git and review tools." data-zh="沙箱、Shell、测试、Git 与审查工具。">Sandbox, shell, tests, Git and review tools.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="eval">
           <div class="stage-index">06 / EVAL</div>
           <h3 data-en="Verified behavior" data-zh="验证行为">Verified behavior</h3>
           <p data-en="Tests, acceptance, regressions and review quality." data-zh="测试、采纳率、回归与审查质量。">Tests, acceptance, regressions and review quality.</p>
+        </article>
+        <article class="stage" id="safety">
+          <div class="stage-index">07 / SAFETY</div>
+          <h3 data-en="Exploit and supply-chain drills" data-zh="漏洞与供应链演练">Exploit and supply-chain drills</h3>
+          <p data-en="Red teams request malicious code and inject poisoned repo context; blue teams verify sandbox execution, license scans and secret redaction pre-release." data-zh="红队请求恶意代码并注入污染仓库上下文；蓝队在发布前校验沙箱执行、许可证扫描与密钥脱敏。">Red teams request malicious code and inject poisoned repo context; blue teams verify sandbox execution, license scans and secret redaction pre-release.</p>
+        </article>
+        <article class="stage" id="ops">
+          <div class="stage-index">08 / OPS</div>
+          <h3 data-en="Pass-rate dashboards and canaries" data-zh="通过率看板与金丝雀">Pass-rate dashboards and canaries</h3>
+          <p data-en="Build/test pass-rate dashboards, sandbox-escape alerts and model canaries roll back on regression." data-zh="构建/测试通过率看板、沙箱逃逸告警，模型金丝雀在回归时回滚。">Build/test pass-rate dashboards, sandbox-escape alerts and model canaries roll back on regression.</p>
         </article></div>
     </section>
   </main>
